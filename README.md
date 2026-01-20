@@ -1,76 +1,110 @@
-🏠 Housing Prices Prediction – Kaggle Competition
-Overview
+# 🏡 House Prices: Advanced Regression Techniques
 
-This project predicts house sale prices using the Kaggle Housing Prices dataset.
-The goal is to build an accurate regression model using tabular data with both numerical and categorical features.
-<br>
-The notebook demonstrates a complete end-to-end workflow, including:
+## 📌 Competition Overview
 
-Data loading and exploration
+This notebook is a solution for the Kaggle competition **House Prices: Advanced Regression Techniques**.
+The objective is to **predict house sale prices** based on various numerical and categorical features.
+The evaluation metric used is **Root Mean Squared Logarithmic Error (RMSLE)**.
 
-Feature preprocessing
+---
 
-Model training and evaluation
+## 📁 Dataset
+https://www.kaggle.com/competitions/home-data-for-ml-course
 
-Submission file generation
-<br>
-📂 Dataset
+Solution Notebook https://www.kaggle.com/code/payaldhokane/housing-prices-comp-prediction
 
-Training data: Contains features and target (SalePrice).
+## 🧰 Libraries Used
 
-Test data: Contains features only (target to predict).
+```python
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
 
-Data source: Kaggle – House Prices: Advanced Regression Techniques
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import OneHotEncoder
+from sklearn.compose import ColumnTransformer
+from sklearn.pipeline import Pipeline
+from sklearn.metrics import mean_squared_log_error
+from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
+```
 
-Columns include:
+---
 
-Numeric features (e.g., GrLivArea, YearBuilt)
+## 🔍 Exploratory Data Analysis (EDA)
 
-Categorical features (e.g., Neighborhood, HouseStyle)
+* Checked dataset shape and column types
+* Identified missing values
+* Analyzed distributions of important numerical features
+* Studied correlations with `SalePrice`
 
-Target: SalePrice
-<br>
-⚡ Notebook Highlights
+---
 
-Data Preprocessing
+## 🛠️ Data Preprocessing
 
-Missing value handling
+* Separated features and target variable
+* Filled missing numerical values with median
+* Filled missing categorical values with most frequent category
+* Applied **One-Hot Encoding** for categorical features
+* Applied **log transformation** on `SalePrice` to reduce skewness
 
-Label encoding for categorical variables
+```python
+y = np.log1p(train_df["SalePrice"])
+```
 
-Train/validation split
+---
 
-Model
+## 🤖 Model Used
 
-LightGBM Regressor for fast and high-performing predictions
+**GradientBoostingRegressor / RandomForestRegressor**
 
-Hyperparameters tuned for regression accuracy
+These models were chosen because they:
 
-Evaluation
+* Handle non-linear relationships well
+* Work effectively with mixed feature types
+* Provide strong baseline performance
 
-Validation using RMSE
+---
 
-Model performance check before submission
+## 📈 Model Evaluation
 
-Submission
+Model performance is evaluated using **RMSLE** on validation data.
 
-Generates submission.csv in Kaggle required format
-<br>
-🛠️ Libraries Used
-numpy, pandas, matplotlib, seaborn
-scikit-learn
-lightgbm
-<br>
-🏆 Features / Advantages
+```python
+rmsle = np.sqrt(mean_squared_log_error(y_valid, preds))
+print("Validation RMSLE:", rmsle)
+```
 
-Full one-cell end-to-end notebook ready for Kaggle submission
+---
 
-Handles both categorical and numerical features
+## 📤 Submission
 
-Includes train/validation split for unbiased evaluation
+Predictions are generated on the test dataset and saved in Kaggle’s required format.
 
-Easily extendable for hyperparameter tuning or ensemble models
-<br>
+```python
+final_preds = np.expm1(model.predict(test_df))
+
+submission = pd.read_csv("sample_submission.csv")
+submission["SalePrice"] = final_preds
+submission.to_csv("submission.csv", index=False)
+```
+
+---
+
+## 🚀 Future Improvements
+
+* Hyperparameter tuning
+* Feature engineering (total area, house age, quality scores)
+* Try XGBoost / LightGBM
+* Cross-validation for better generalization
+
+---
+
+## ✨ Author
+
+**Payal Dhokane**
+
+
 
 
 ✅ Result: Achieved competitive validation RMSE with LightGBM pipeline, ready for Kaggle submission.
